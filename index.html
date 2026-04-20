@@ -1,0 +1,222 @@
+<!DOCTYPE HTML>
+<!--
+	Big Picture by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Jing Lu's website</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<!-- Open Graph / social preview -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://deerwhale.github.io/" />
+		<meta property="og:title" content="Jing Lu's website" />
+		<meta property="og:description" content="Personal website of Dr. Jing Lu" />
+		<meta property="og:image" content="https://deerwhale.github.io/images/one.jpg" />
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="Jing Lu's website" />
+		<meta name="twitter:description" content="Personal website of Dr. Jing Lu" />
+		<meta name="twitter:image" content="https://deerwhale.github.io/images/one.jpg" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<style>
+			/* Hamburger button — mobile only */
+			#nav-toggle {
+				display: none;
+				position: absolute;
+				right: 1em;
+				top: 0;
+				height: 2.5em;
+				line-height: 2.5em;
+				background: none;
+				border: none;
+				font-size: 1.4em;
+				cursor: pointer;
+				color: #555;
+				padding: 0 0.25em;
+			}
+			/* Dropdown panel — mobile only */
+			#mobile-nav {
+				display: none;
+				position: fixed;
+				top: 2.5em;
+				left: 0;
+				width: 100%;
+				background: rgba(255,255,255,0.97);
+				z-index: 9999;
+				box-shadow: 0 0.2em 0.4em rgba(0,0,0,0.15);
+				flex-direction: column;
+			}
+			#mobile-nav a {
+				display: block;
+				padding: 0.85em 1.5em;
+				color: #555;
+				text-decoration: none;
+				border-bottom: 1px solid #eee;
+				font-size: 1em;
+			}
+			#mobile-nav a:hover { background: #f5f5f5; }
+			#mobile-nav.open { display: flex; }
+			@media screen and (max-width: 736px) {
+				#nav-toggle { display: block; }
+			}
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Mobile nav dropdown -->
+		<div id="mobile-nav">
+			<a href="#intro" onclick="closeMobileNav()">Home</a>
+			<a href="#one" onclick="closeMobileNav()">Who I Am</a>
+			<a href="#two" onclick="closeMobileNav()">What I Do</a>
+			<a href="#work" onclick="closeMobileNav()">My Work</a>
+			<a href="#CV" onclick="closeMobileNav()">CV</a>
+		</div>
+
+		<!-- Header -->
+			<header id="header">
+				<h1>Jing Lu</h1>
+				<nav>
+					<ul>
+						<li><a href="#intro">Home</a></li>
+						<li><a href="#one">Who I Am</a></li>
+						<li><a href="#two">What I do</a></li>
+						<li><a href="#work">My work</a></li>
+						<li><a href="#CV">CV</a></li>
+					</ul>
+				</nav>
+				<button id="nav-toggle" aria-label="Toggle navigation" onclick="toggleMobileNav()">&#9776;</button>
+			</header>
+
+		<!-- Intro -->
+			<section id="intro" class="main style1 dark fullscreen">
+				<div class="content">
+					<header>
+						<h2>Jing Lu (<span style="font-family: 'Ma Shan Zheng', cursive;">陆晶</span>)</h2>
+					</header>
+					<p>Hi, my name is Jing, pronounced exactly like "Jingle Bell" without the "-gle bell".</p>
+					<footer>
+						<a href="#one" class="button style2 down">More</a>
+					</footer>
+				</div>
+			</section>
+
+		<!-- One -->
+			<section id="one" class="main style2 left dark fullscreen">
+				<div class="content box style2">
+					<div style="display: flex; align-items: center; gap: 1em; margin-bottom: 0.5em;">
+						<img src="images/headshot.jpg" alt="Jing Lu" style="width: 80px; height: 80px; object-fit: cover; border-radius: 6px; flex-shrink: 0;" />
+						<header style="margin: 0;">
+							<h2 style="margin: 0;">Who I Am</h2>
+						</header>
+					</div>
+					<p>I am an astrophysicist studying the physics of supernovae 
+						through observations and simulations. 
+						By coincidence, my
+						journey as a scientist has been closely tied to
+						capital cities. I earned my bachelor's degree in
+						Physics from Nanjing Normal University in China, located
+						in Nanjing, the capital of Jiangsu Province and a
+						historic capital of several dynasties. I then
+						moved to the United States to pursue my PhD at
+						Florida State University in Tallahassee, the
+						capital of Florida. Afterward, I became a
+						postdoctoral researcher at Michigan State
+						University in Lansing, the capital of Michigan.
+						</p>
+				</div>
+				<a href="#two" class="button style2 down anchored">Next</a>
+			</section>
+
+		<!-- Two -->
+			<section id="two" class="main style2 right dark fullscreen">
+				<div class="content box style2">
+					<header>
+						<h2>What I Do</h2>
+					</header>
+						<p></p>
+				</div>
+				<a href="#work" class="button style2 down anchored">Next</a>
+			</section>
+
+		<!-- Work -->
+			<section id="work" class="main style3 primary">
+				<div class="content">
+					<header>
+						<h2>My Work</h2>
+						<p>Lorem ipsum dolor sit amet et sapien sed elementum egestas dolore condimentum.
+						Fusce blandit ultrices sapien, in accumsan orci rhoncus eu. Sed sodales venenatis
+						arcu, id varius justo euismod in. Curabitur egestas consectetur magna vitae.</p>
+					</header>
+
+					<!-- Gallery  -->
+						<div class="gallery">
+							<article class="from-left">
+								<a href="images/fulls/01.jpg" class="image fit"><img src="images/thumbs/01.jpg" title="The Anonymous Red" alt="" /></a>
+							</article>
+							<article class="from-right">
+								<a href="images/fulls/02.jpg" class="image fit"><img src="images/thumbs/02.jpg" title="Airchitecture II" alt="" /></a>
+							</article>
+							<article class="from-left">
+								<a href="images/fulls/03.jpg" class="image fit"><img src="images/thumbs/03.jpg" title="Air Lounge" alt="" /></a>
+							</article>
+							<article class="from-right">
+								<a href="images/fulls/04.jpg" class="image fit"><img src="images/thumbs/04.jpg" title="Carry on" alt="" /></a>
+							</article>
+							<article class="from-left">
+								<a href="images/fulls/05.jpg" class="image fit"><img src="images/thumbs/05.jpg" title="The sparkling shell" alt="" /></a>
+							</article>
+							<article class="from-right">
+								<a href="images/fulls/06.jpg" class="image fit"><img src="images/thumbs/06.jpg" title="Bent IX" alt="" /></a>
+							</article>
+						</div>
+
+				</div>
+			</section>
+
+<!-- CV -->
+		<section id="CV" class="main style3 secondary">
+			<div class="content">
+				<header>
+					<h2>Jing Lu's CV</h2>
+				</header>
+				<div class="box" style="padding: 0; height: 80vh;">
+					<!-- <iframe src="documents/CV_JingLu_PhD.pdf#toolbar=0&navpanes=0" style="width: 100%; height: 100%; border: none;" title="Curriculum Vitae"></iframe> -->
+					</div>
+				</div>
+			</section>
+
+		<!-- Footer -->
+			<footer id="footer">
+
+				<!-- Menu -->
+					<ul class="menu" style="text-align: center;">
+						<li>&copy; 2026 Jing Lu</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li><li>Host by <a href="https://docs.github.com/en/pages">Github Pages</a>
+					</ul>
+
+			</footer>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.poptrox.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+		<script>
+			function toggleMobileNav() {
+				document.getElementById('mobile-nav').classList.toggle('open');
+			}
+			function closeMobileNav() {
+				document.getElementById('mobile-nav').classList.remove('open');
+			}
+		</script>
+
+	</body>
+</html>

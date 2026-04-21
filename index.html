@@ -21,6 +21,7 @@
 		<meta name="twitter:description" content="Personal website of Dr. Jing Lu" />
 		<meta name="twitter:image" content="https://deerwhale.github.io/images/one.jpg" />
 		<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐳</text></svg>" />
+		<link rel="apple-touch-icon" href="images/one.jpg" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
@@ -64,7 +65,10 @@
 			#mobile-nav.open { display: flex; }
 			@media screen and (max-width: 736px) {
 				#nav-toggle { display: block; }
+				#cv-iframe-wrapper { display: none; }
+				#cv-mobile-fallback { display: flex; }
 			}
+			#cv-mobile-fallback { display: none; }
 		</style>
 	</head>
 	<body class="is-preload">
@@ -174,7 +178,7 @@
 							stripped-envelope supernova simulations, 
 							and helium detection in Type Ic supernovae.
 							A full publication list can be found in my 
-							<a href="https://scholar.google.com/citations?hl=en&user=8BwUjPsAAAAJ">Google Scholar page</a>.
+							<a href="https://scholar.google.com/citations?hl=en&user=8BwUjPsAAAAJ" target="_blank" rel="noopener">Google Scholar page</a>.
 						</p>
 					</header>
 
@@ -194,7 +198,7 @@
 										Optical and near-infrared observations reveal broad light curves, persistent carbon features, and a low silicon velocity. 
 										These properties are best explained by a "deflagration core-degenerate" scenario, the secular merger of a white dwarf with 
 										the degenerate core of an asymptotic giant branch star, requiring a low-metallicity progenitor.</p>
-									<a href="https://iopscience.iop.org/article/10.3847/1538-4357/ac1606" target="_blank" rel="noopener">Read paper &rarr;</a>
+									<a href="https://iopscience.iop.org/article/10.3847/1538-4357/ac1606" target="_blank" rel="noopener" data-poptrox="ignore">Read paper &rarr;</a>
 								</div>
 							</div>
 						</article>
@@ -213,7 +217,7 @@
 										phase and light-curve shape. 
 										The new template reduces systematic K-correction uncertainties by ~90% over previous templates, 
 										with the potential of improving cosmological distance measurements that uses type Ia supernovae.</p>
-									<a href="https://iopscience.iop.org/article/10.3847/1538-4357/acc100" target="_blank" rel="noopener">Read paper &rarr;</a>
+									<a href="https://iopscience.iop.org/article/10.3847/1538-4357/acc100" target="_blank" rel="noopener" data-poptrox="ignore">Read paper &rarr;</a>
 								</div>
 							</div>
 						</article>
@@ -231,7 +235,7 @@
 										The resulting broad, faint light curves are marginally consistent with the ~15% of observed stripped-envelope supernovae 
 										with broad light curves. We find that even as little as 0.02 M&#9737; of helium produces persistent He I lines, 
 										and that standard ejecta mass estimators can overestimate the true value by up to a factor of 2.6.</p>
-									<a href="https://iopscience.iop.org/article/10.3847/1538-4357/ada26d" target="_blank" rel="noopener">Read paper &rarr;</a>
+									<a href="https://iopscience.iop.org/article/10.3847/1538-4357/ada26d" target="_blank" rel="noopener" data-poptrox="ignore">Read paper &rarr;</a>
 								</div>
 							</div>
 						</article>
@@ -252,7 +256,7 @@
 										We constrain 0.018&ndash;0.020 M&#9737; of helium in its outer ejecta. 
 										A Bayesian statistical test confirms the spectra are inconsistent with a helium-free composition, 
 										providing direct observational evidence for hidden helium in a Type Ic supernova.</p>
-									<a href="https://iopscience.iop.org/article/10.3847/2041-8213/ae5b8f" target="_blank" rel="noopener">Read paper &rarr;</a>
+									<a href="https://iopscience.iop.org/article/10.3847/2041-8213/ae5b8f" target="_blank" rel="noopener" data-poptrox="ignore">Read paper &rarr;</a>
 								</div>
 							</div>
 						</article>
@@ -268,9 +272,13 @@
 				<header>
 					<h2>Jing Lu's CV</h2>
 				</header>
-				<div class="box" style="padding: 0; height: 80vh;">
+				<div id="cv-iframe-wrapper" class="box" style="padding: 0; height: 80vh;">
 					<iframe src="documents/CV_JingLu_PhD.pdf#toolbar=0&navpanes=0" style="width: 100%; height: 100%; border: none;" title="Curriculum Vitae"></iframe>
-					</div>
+				</div>
+				<div id="cv-mobile-fallback" style="flex-direction: column; align-items: center; gap: 1em; padding: 1em 0;">
+					<p style="margin: 0; opacity: 0.8;">PDF preview is not available on mobile browsers.</p>
+					<a href="documents/CV_JingLu_PhD.pdf" target="_blank" rel="noopener" class="button style2">Open CV (PDF)</a>
+				</div>
 				</div>
 			</section>
 

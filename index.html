@@ -261,7 +261,7 @@
 				margin-top: auto;
 			}
 			#projects .card-carousel-track {
-				justify-content: center;
+				justify-content: flex-start;
 			}
 			.card-carousel-slide .card-body h3 {
 				margin: 0 0 0.2em;
@@ -536,17 +536,37 @@
 
 						<article class="card-carousel-slide">
 							<div>
+								<a href="nir_template_explorer/" rel="noopener">
+									<img src="images/fulls/06_nir_template_explorer.jpg" alt="Near-infrared Type Ia supernova spectral template explorer">
+								</a>
+								<div class="card-body">
+									<h3>Data-Driven Near-Infrared Spectral Templates</h3>
+									<p class="card-meta">Generative Modeling &middot; Principal Component Analysis &middot; Gaussian Process Regression &middot; Variational Autoencoder &middot; <a href="https://iopscience.iop.org/article/10.3847/1538-4357/acc100" target="_blank" rel="noopener" data-poptrox="ignore">Publication: Lu et al. 2023 &rarr;</a></p>
+									<p class="card-summary">
+										I developed data-driven models to learn and reconstruct time-varying spectral patterns from observational datasets. I designed the full modeling workflow, including data preprocessing, dimensionality reduction with PCA, Gaussian Process regression (and a conditional variational autoencoder as alternative method) for generating continuous spectral templates. The main method is packaged into a open-source Python package <a href="https://github.com/DeerWhale/BYOST" target="_blank">BYOST</a>. I evaluated the models against existing templates and quantified their impact on downstream analysis. The resulting framework reduced a key source of systematic error by approximately 90% relative to previous templates.
+										<br><br>
+										Check out the in-browser interactive explorer linked below.
+									</p>
+									<a href="nir_template_explorer/" data-poptrox="ignore">Open interactive explorer &rarr;</a>
+								</div>
+							</div>
+						</article>
+
+						<article class="card-carousel-slide">
+							<div>
 								<a href="emulator_explorer/" rel="noopener">
 									<img src="images/fulls/05_emulator_explorer.jpg" alt="Deep-learning emulator for radiative transfer simulation">
 								</a>
 								<div class="card-body">
 									<h3>Deep-Learning Emulator for Radiative Transfer Simulation</h3>
-									<p class="card-meta">In-browser ONNX neural network emulator exploration &middot; <a href="https://iopscience.iop.org/article/10.3847/2041-8213/ae5b8f" target="_blank" rel="noopener" data-poptrox="ignore">Lu et al. 2026 &rarr;</a></p>
+									<p class="card-meta">Deep-learning &middot; DenseNet &middot; Pytorch &middot; Bayesian inference &middot; Workflow &middot; TARDIS &middot; <a href="https://iopscience.iop.org/article/10.3847/2041-8213/ae5b8f" target="_blank" rel="noopener" data-poptrox="ignore">Publication: Lu et al. 2026 &rarr;</a></p>
 									<p class="card-summary">
-										In this project, I developed a deep-learning emulator to replace computationally expensive radiative-transfer simulations used to infer physical properties from observed supernova spectra.
+										To infer physical properties from observations based on simulations, I developed a deep-learning emulator to replace computationally expensive radiative-transfer simulations. 
 										I built a configuration-driven workflow spanning training-data generation and processing, DenseNet-based emulator training, model validation, and integration into a broader inference pipeline.
 										The resulting emulator accelerated spectral synthesis by roughly 100 million times while maintaining approximately 1% prediction error, enabling efficient exploration of previously impractical high-dimensional parameter spaces.
 										I also leveraged HPC resources for generating large-scale simulation datasets and MPI to accelerate the inference process.
+										<br><br>
+										Check out the in-browser interactive explorer linked below.
 									</p>
 									<a href="emulator_explorer/" data-poptrox="ignore">Open interactive explorer &rarr;</a>
 								</div>

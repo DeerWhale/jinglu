@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Interactive Explorer for Lu et al. 2023 NIR Spectral Templates of Type Ia Supernovae &mdash; Dr. Jing Lu</title>
+	<meta name="description" content="Interactive explorer for the Lu et al. 2023 near-infrared spectral template of Type Ia supernovae, as a function of epoch and color stretch sBV." />
+	<link rel="icon" href="../images/DeerWhale.png" type="image/png" />
+	<link rel="stylesheet" href="style.css" />
+	<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+</head>
+<body>
+
+	<div id="loading-overlay">
+		<div class="loading-box">
+			<div class="spinner"></div>
+			<p id="loading-message">Loading NIR template&hellip;</p>
+			<div class="progress-track"><div id="progress-bar"></div></div>
+			<p class="loading-note">The PCA + GPR template grid is downloaded once and then evaluated entirely in your browser.</p>
+		</div>
+	</div>
+
+	<main>
+
+		<section id="intro">
+			<p class="breadcrumb"><a href="../">&larr; Dr. Jing Lu's website</a></p>
+			<h1>Interactive Explorer for Lu et al. 2023 NIR Spectral Templates of Type Ia Supernovae</h1>
+			<div id="error-banner" hidden></div>
+			<p>
+				This page explores the near-infrared spectral template for Type&nbsp;Ia supernovae
+				from
+				<a href="https://iopscience.iop.org/article/10.3847/1538-4357/acc100" target="_blank" rel="noopener">Lu et al. 2023</a>,
+				built with
+				<a href="https://github.com/DeerWhale/BYOST" target="_blank" rel="noopener">BYOST</a>
+				from 339 Carnegie Supernova Project&nbsp;II FIRE spectra.
+				Unlike a one-parameter sequence, the template is a function of two quantities:
+				rest-frame <em>epoch</em> relative to <em>B</em>-band maximum, and the color-stretch
+				parameter <em>s<sub>BV</sub></em>.
+			</p>
+			<p>
+				Pin a <em>baseline</em> (<em>epoch</em>, <em>s<sub>BV</sub></em>) pair &mdash; the
+				starting point is the median of the training sample &mdash; then watch how the
+				spectrum responds when one parameter is swept while the other stays fixed.
+				The 2-D histogram shows where the CSP-II NIR spectroscopic sample actually
+				covers that parameter plane.
+			</p>
+			<p class="note">
+				Spectra below are reconstructed from the published principal components and
+				ONNX-serialised Gaussian-process weights shipped with BYOST, then stored as a
+				dense interpolation grid so every update stays in the browser.
+				No data is sent to a server.
+			</p>
+		</section>
+
+		<section id="baseline-section">
+			<h2>1. Baseline model <span id="status-badge" hidden>updating&hellip;</span></h2>
+			<p>
+				The 2-D histogram shows where the CSP-II NIR spectroscopic sample covers
+				the (epoch, <em>s<sub>BV</sub></em>) plane, with 1-D histograms along the top
+				and right. Drag the red line on either histogram (or type a value) to move
+				the baseline; the comparison plots update immediately. Click the map to set
+				both parameters at once.
+			</p>
+			<div class="baseline-toolbar">
+				<label class="baseline-field">Epoch (d)
+					<input id="baseline-epoch" type="number" step="0.1" />
+				</label>
+				<label class="baseline-field"><span><em>s</em><sub>BV</sub></span>
+					<input id="baseline-sbv" type="number" step="0.1" />
+				</label>
+				<button id="reset-baseline" type="button" class="secondary">Reset to training medians</button>
+			</div>
+			<div id="coverage-plot"></div>
+			<p class="caption" id="coverage-caption"></p>
+		</section>
+
+		<section id="comparison-section">
+			<h2>2. Varying one parameter</h2>
+			<p>
+				The first panel holds epoch at the baseline and sweeps
+				<em>s<sub>BV</sub></em>. The second panel holds <em>s<sub>BV</sub></em> at the
+				baseline and sweeps epoch. Both axes are logarithmic. The black line is the
+				baseline spectrum; its legend lists the current epoch and
+				<em>s<sub>BV</sub></em>.
+			</p>
+			<div id="panel-container"></div>
+		</section>
+
+		<footer>
+			<p>
+				NIR Type&nbsp;Ia supernova spectral template from Lu et al. 2023, evaluated with
+				<a href="https://github.com/DeerWhale/BYOST" target="_blank" rel="noopener">BYOST</a>.
+				Visualized with Plotly.js.
+			</p>
+		</footer>
+
+	</main>
+
+	<script src="app.js"></script>
+</body>
+</html>

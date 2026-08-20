@@ -47,3 +47,6 @@ $RECYCLE.BIN/
 .cache/
 tmp/
 temp/
+
+# Local build env for NIR template assets
+.venv-byost/

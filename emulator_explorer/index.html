@@ -3,8 +3,8 @@
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<title>Interactive SN Ic Spectral Emulator &mdash; Dr. Jing Lu</title>
-	<meta name="description" content="Interactive in-browser explorer for a neural-network emulator of TARDIS synthetic spectra of Type Ic supernovae." />
+	<title>Interactive Explorer for Lu. et al 2026 TARDIS Spectral Emulator &mdash; Dr. Jing Lu</title>
+	<meta name="description" content="Interactive in-browser explorer for a neural-network emulator of TARDIS synthetic spectra of Type Ic supernovae SN2014L." />
 	<link rel="icon" href="../images/DeerWhale.png" type="image/png" />
 	<link rel="stylesheet" href="style.css" />
 	<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
@@ -28,18 +28,18 @@
 		<!-- Introduction -->
 		<section id="intro">
 			<p class="breadcrumb"><a href="../">&larr; Dr. Jing Lu's website</a></p>
-			<h1>Interactive emulator of SN&nbsp;Ic synthetic spectra</h1>
+			<h1>Interactive Explorer for Lu. et al 2026 TARDIS Spectral Emulator</h1>
 			<div id="error-banner" hidden></div>
 			<p>
 				This page runs a neural-network emulator that maps the ejecta parameters (design for
 				Type&nbsp;Ic supernova SN2014L), including time since explosion, bolometric luminosity,outer
-				velocity, density structure, and the integrated masses of ten
+				velocity, density structure, and the integrated masses of 13
 				elements &mdash; onto a full optical + near-infrared synthetic spectrum
-				(3000&ndash;24000&nbsp;&#8491;). See the <a href="https://iopscience.iop.org/article/10.3847/2041-8213/ae5b8f" target="_blank" rel="noopener">publication</a> for more details.
+				(3000&ndash;24000&nbsp;&#8491;). See the <a href="https://iopscience.iop.org/article/10.3847/2041-8213/ae5b8f" target="_blank" rel="noopener">Lu. et al 2026 publication</a> for more details.
 			</p>
 			<p>
 				The emulator was trained on roughly 727,000 radiative-transfer simulations
-				computed with <a href="https://github.com/tardis-sn/tardis" target="_blank" rel="noopener">TARDIS</a>
+				computed with <a href="https://github.com/tardis-sn/tardis" target="_blank" rel="noopener">TARDIS</a>.
 				Here is a visualizer to explore the emulated spectra. You can
 				pin down a <em>baseline</em> model, then watch how the spectrum responds when
 				one parameter at a time is swept across the full range covered by the

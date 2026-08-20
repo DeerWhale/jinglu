@@ -537,7 +537,7 @@ async function updatePanel(panel) {
 		mode: 'lines',
 		x: STATE.meta.wavelength,
 		y: spectrum(0),
-		line: { color: '#000', width: 1.8, dash: 'dash' },
+		line: { color: '#000', width: 1.1 },
 		name: 'Baseline',
 		hovertemplate: `Baseline<br>%{x:.0f} \u212B<extra></extra>`,
 	});

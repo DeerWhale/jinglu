@@ -21,8 +21,22 @@
 			xsmall:  [ null,      '480px'  ]
 		});
 
+	// window.load can hang forever in WebKit (Safari, Orion) when a PDF
+	// iframe or a blocked third-party resource never finishes. Fall back
+	// so the white is-preload overlay cannot cover the page indefinitely.
+		function whenLoaded(handler) {
+			var fired = false;
+			var run = function() {
+				if (fired) return;
+				fired = true;
+				handler();
+			};
+			$window.on('load', run);
+			setTimeout(run, 2500);
+		}
+
 	// Play initial animations on page load.
-		$window.on('load', function() {
+		whenLoaded(function() {
 			setTimeout(function() {
 				$body.removeClass('is-preload');
 			}, 100);
@@ -77,7 +91,7 @@
 		}
 
 	// Gallery.
-		$window.on('load', function() {
+		whenLoaded(function() {
 
 			var $gallery = $('.gallery');
 
@@ -215,5 +229,9 @@
 			.on('load', function() {
 				$window.trigger('resize');
 			});
+
+		whenLoaded(function() {
+			$window.trigger('resize');
+		});
 
 })(jQuery);

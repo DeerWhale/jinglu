@@ -568,7 +568,7 @@
 					<h2>Jing Lu's CV</h2>
 				</header>
 				<div id="cv-iframe-wrapper" class="box" style="padding: 0; height: 80vh;">
-					<iframe src="documents/CV_JingLu_PhD.pdf#toolbar=0&navpanes=0" style="width: 100%; height: 100%; border: none;" title="Curriculum Vitae"></iframe>
+					<iframe id="cv-iframe" data-src="documents/CV_JingLu_PhD.pdf#toolbar=0&navpanes=0" style="width: 100%; height: 100%; border: none;" title="Curriculum Vitae"></iframe>
 				</div>
 				<div id="cv-mobile-fallback" style="flex-direction: column; align-items: center; gap: 1em; padding: 1em 0;">
 					<p style="margin: 0; opacity: 0.8;">PDF preview is not available on mobile browsers.</p>
@@ -695,6 +695,18 @@
 				matchProjectCardHeight();
 			});
 			window.addEventListener('load', matchProjectCardHeight);
+
+			// Defer the PDF until after first paint. Embedding it in the
+			// initial HTML can prevent window.load from firing in WebKit
+			// (Safari / Orion), which leaves the site on a blank overlay.
+			function loadCvIframe() {
+				var iframe = document.getElementById('cv-iframe');
+				if (!iframe || iframe.getAttribute('src')) return;
+				var src = iframe.getAttribute('data-src');
+				if (src) iframe.src = src;
+			}
+			window.addEventListener('load', loadCvIframe);
+			setTimeout(loadCvIframe, 2600);
 			window.addEventListener('resize', matchProjectCardHeight);
 		</script>
 

@@ -83,6 +83,7 @@
 			#two .content.box.style2,
 			#publications .content.box.style2,
 			#projects .content.box.style2,
+			#contact .content.box.style2,
 			#CV .content.box.style2 {
 				background: rgba(255, 255, 255, 0.8);
 			}
@@ -101,6 +102,13 @@
 
 			#cv-iframe-wrapper {
 				background: #fff;
+			}
+			#CV .content > header p {
+				margin: 0.35em 0 0;
+				padding: 0;
+				font-size: 0.88em;
+				line-height: 1.45;
+				opacity: 0.8;
 			}
 
 			/* Full-width centered panels for carousel sections */
@@ -187,6 +195,74 @@
 				.card-carousel-track {
 					overflow-y: visible;
 				}
+			}
+
+			#contact > .content {
+				width: 48%;
+				max-width: 36em;
+				text-align: center;
+				transform: none;
+			}
+			#contact .content > p {
+				margin: 0 0 1em;
+				font-size: 0.92em;
+				line-height: 1.5;
+			}
+			.contact-emails {
+				list-style: none;
+				padding: 0;
+				margin: 0 0 1.35em;
+				text-align: left;
+			}
+			.contact-emails li {
+				display: flex;
+				justify-content: space-between;
+				align-items: baseline;
+				gap: 1em;
+				padding: 0.65em 0;
+				border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+			}
+			.contact-emails .contact-label {
+				color: #888;
+				font-size: 0.85em;
+				flex-shrink: 0;
+			}
+			.contact-emails a {
+				word-break: break-all;
+			}
+			#contact .toptal-hire {
+				margin-top: 0.25em;
+			}
+			#contact .toptal-hire a.button {
+				color: #fff;
+				background-color: #204ECF;
+			}
+			#contact .toptal-hire a.button:hover {
+				background-color: #183db0;
+			}
+			#contact .toptal-hire a.button:active {
+				background-color: #143399;
+			}
+
+			@media screen and (max-width: 1280px) {
+				#header nav ul li {
+					margin-left: 0.2em;
+					font-size: 0.82em;
+				}
+				#header nav ul li a {
+					padding: 0 0.35em;
+				}
+				#contact > .content { width: 55%; }
+			}
+			@media screen and (max-width: 1000px) {
+				#header nav ul li {
+					margin-left: 0.1em;
+					font-size: 0.76em;
+				}
+				#header nav ul li a {
+					padding: 0 0.28em;
+				}
+				#contact > .content { width: 72%; }
 			}
 
 			/* Wider panel for the longer What I Do text */
@@ -318,6 +394,14 @@
 					width: 100%;
 					max-width: 100%;
 				}
+				#contact > .content {
+					width: calc(100% - 2em);
+					max-width: 100%;
+				}
+				.contact-emails li {
+					flex-direction: column;
+					gap: 0.2em;
+				}
 			}
 		</style>
 	</head>
@@ -330,6 +414,7 @@
 			<a href="#two" onclick="closeMobileNav()">What I Do</a>
 			<a href="#publications" onclick="closeMobileNav()">Publications</a>
 			<a href="#projects" onclick="closeMobileNav()">Projects</a>
+			<a href="#contact" onclick="closeMobileNav()">Contact</a>
 			<a href="#CV" onclick="closeMobileNav()">CV</a>
 		</div>
 
@@ -343,6 +428,7 @@
 						<li><a href="#two">What I do</a></li>
 						<li><a href="#publications">Publications</a></li>
 						<li><a href="#projects">Projects</a></li>
+						<li><a href="#contact">Contact</a></li>
 						<li><a href="#CV">CV</a></li>
 					</ul>
 				</nav>
@@ -578,6 +664,26 @@
 					</div>
 
 				</div>
+				<a href="#contact" class="button style2 down anchored">Next</a>
+			</section>
+
+		<!-- Contact -->
+			<section id="contact" class="main style2 dark fullscreen">
+				<div class="content box style2">
+					<header>
+						<h2>Contact</h2>
+					</header>
+					<p>Reach out by email for any interest in my work. You can also request my services on Toptal, a freelance platform that connects client with screened independent talent.</p>
+					<ul class="contact-emails">
+						<li>
+							<span class="contact-label">Email</span>
+							<a href="mailto:lujingeve158@gmail.com">lujingeve158@gmail.com</a>
+						</li>
+					</ul>
+					<p class="toptal-hire">
+						<a href="https://www.toptal.com/developers/resume/jing-lu#YQMJ53" target="_blank" rel="noopener" class="button">Hire me on Toptal</a>
+					</p>
+				</div>
 				<a href="#CV" class="button style2 down anchored">Next</a>
 			</section>
 
@@ -586,6 +692,7 @@
 			<div class="content box style2">
 				<header>
 					<h2>Jing Lu's CV</h2>
+					<p>Last updated: <time id="cv-updated-time" datetime="2026-05-04T12:59:27-04:00">May 4, 2026</time></p>
 				</header>
 				<div id="cv-iframe-wrapper" class="box" style="padding: 0; height: 80vh;">
 					<iframe id="cv-iframe" data-src="documents/CV_JingLu_PhD.pdf#toolbar=0&navpanes=0" style="width: 100%; height: 100%; border: none;" title="Curriculum Vitae"></iframe>
@@ -728,6 +835,33 @@
 			window.addEventListener('load', loadCvIframe);
 			setTimeout(loadCvIframe, 2600);
 			window.addEventListener('resize', matchProjectCardHeight);
+
+			function formatCvUpdatedDate(iso) {
+				var date = new Date(iso);
+				if (isNaN(date.getTime())) return null;
+				return date.toLocaleDateString('en-US', {
+					year: 'numeric',
+					month: 'long',
+					day: 'numeric'
+				});
+			}
+
+			function loadCvUpdatedDate() {
+				var el = document.getElementById('cv-updated-time');
+				if (!el) return;
+				fetch('https://api.github.com/repos/DeerWhale/jinglu/commits?path=documents/CV_JingLu_PhD.pdf&per_page=1')
+					.then(function (res) { return res.ok ? res.json() : Promise.reject(); })
+					.then(function (commits) {
+						if (!commits || !commits[0] || !commits[0].commit) return;
+						var iso = commits[0].commit.author.date;
+						var label = formatCvUpdatedDate(iso);
+						if (!label) return;
+						el.setAttribute('datetime', iso);
+						el.textContent = label;
+					})
+					.catch(function () { /* keep the git-history fallback in the HTML */ });
+			}
+			document.addEventListener('DOMContentLoaded', loadCvUpdatedDate);
 		</script>
 
 	</body>

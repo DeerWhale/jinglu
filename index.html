@@ -8,7 +8,7 @@
 	<head>
 		<title>Dr. Jing Lu's website</title>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content="Personal website of Dr. Jing Lu (陆晶), astrophysicist, physics phd student at Florida State Universityand postdoctoral researcher at Michigan State University. Research focuses on supernovae physics, near-infrared spectral templates, and machine learning methods in astronomy." />
 		<meta name="keywords" content="Jing Lu, 陆晶, astrophysics, astronomer, supernovae, Type Ia supernovae, Michigan State University, Carnegie Supernova Project, TARDIS" />
 		<link rel="canonical" href="https://deerwhale.github.io/jinglu/" />
@@ -102,6 +102,31 @@
 
 			#cv-iframe-wrapper {
 				background: #fff;
+				height: 80vh;
+			}
+			/* Desktop: the panel is exactly one screen tall and the PDF takes
+			   whatever room is left, so nothing spills below the fold. */
+			@media screen and (min-width: 737px) and (min-height: 560px) {
+				#CV.main.style2 {
+					height: 100%;
+					max-height: 100%;
+					overflow: hidden;
+				}
+				#CV > .content {
+					display: flex;
+					flex-direction: column;
+					height: 100%;
+					max-height: 100%;
+					min-height: 0;
+				}
+				#CV > .content > header {
+					flex-shrink: 0;
+				}
+				#cv-iframe-wrapper {
+					flex: 1 1 auto;
+					height: auto;
+					min-height: 0;
+				}
 			}
 			#CV .content > header p {
 				margin: 0.35em 0 0;
@@ -111,16 +136,24 @@
 				opacity: 0.8;
 			}
 
-			/* Full-width centered panels for carousel sections */
+			/* ------------------------------------------------------------------
+			   Publications & Projects: one screen, no vertical scrolling.
+
+			   `height: 100%` resolves against the body's content box, which is
+			   the viewport minus the fixed 3em header, so the panel lines up
+			   with the visible area. (100vh overshoots by exactly the header
+			   height, which is what forced the page to scroll.)
+			   ------------------------------------------------------------------ */
 			#publications > .content,
 			#projects > .content {
 				width: 92%;
-				max-width: 52em;
+				max-width: var(--carousel-panel-max, 52em);
 				text-align: center;
 			}
 			#publications .content > header,
 			#projects .content > header {
 				margin-bottom: 0.55em;
+				font-size: calc(1em * var(--carousel-head-scale, 1));
 			}
 			#publications .content > header h2,
 			#projects .content > header h2 {
@@ -133,25 +166,108 @@
 				font-size: 0.88em;
 				line-height: 1.45;
 			}
-			/* Never clip these tabs; scroll if the card is taller than the viewport */
 			#publications.main.style2,
 			#projects.main.style2 {
 				overflow-x: hidden;
-				overflow-y: auto;
-				-webkit-overflow-scrolling: touch;
 			}
-			@media screen and (min-height: 701px) {
-				#publications.main.fullscreen,
-				#projects.main.fullscreen {
+
+			/* Fitted layout. JS adds .carousel-fit once it has sized the cards. */
+			@media screen and (min-width: 737px) and (min-height: 560px) {
+				#publications.carousel-fit,
+				#projects.carousel-fit {
 					height: 100%;
 					max-height: 100%;
+					overflow: hidden;
+				}
+				#publications.carousel-fit > .content,
+				#projects.carousel-fit > .content {
+					display: flex;
+					flex-direction: column;
+					height: 100%;
+					max-height: 100%;
+					min-height: 0;
+					overflow: hidden;
+				}
+				#publications.carousel-fit .content > header,
+				#projects.carousel-fit .content > header,
+				#publications.carousel-fit .card-carousel-dots,
+				#projects.carousel-fit .card-carousel-dots {
+					flex-shrink: 0;
+				}
+				#publications.carousel-fit .card-carousel,
+				#projects.carousel-fit .card-carousel {
+					display: flex;
+					flex-direction: column;
+					flex: 1 1 auto;
+					justify-content: center;
+					width: 100%;
+					max-width: none;
+					min-height: 0;
+				}
+				/* The definite height above is what lets the cards stretch to
+				   the row, instead of the row growing to the tallest card. */
+				#publications.carousel-fit .card-carousel-track,
+				#projects.carousel-fit .card-carousel-track {
+					flex: 1 1 auto;
+					min-height: 0;
+					/* A tall window should not stretch the cards into mostly
+					   empty boxes: cap the row at the tallest card. */
+					max-height: var(--carousel-row-max, none);
+					align-items: stretch;
+				}
+				#publications.carousel-fit .card-carousel-slide,
+				#projects.carousel-fit .card-carousel-slide {
+					flex: 0 0 var(--carousel-card-w, 28em);
+					display: flex;
+				}
+				#publications.carousel-fit .card-carousel-slide > div,
+				#projects.carousel-fit .card-carousel-slide > div {
+					flex: 1 1 auto;
+					width: 100%;
+					min-height: 0;
+					font-size: calc(1em * var(--carousel-scale, 1));
+				}
+				#publications.carousel-fit .card-carousel-slide img,
+				#projects.carousel-fit .card-carousel-slide img {
+					height: var(--carousel-image-height, 130px);
+				}
+				/* Whole set already visible: centre the row and drop the dots,
+				   rather than parking the cards against the left edge. */
+				#publications.carousel-fit .card-carousel-track.is-static,
+				#projects.carousel-fit .card-carousel-track.is-static {
+					justify-content: center;
+					overflow-x: hidden;
+				}
+				/* Last resort. If even the smallest text will not fit, scroll
+				   the card body rather than clipping a sentence. */
+				#publications.carousel-fit.is-tight .card-body,
+				#projects.carousel-fit.is-tight .card-body {
+					overflow-y: auto;
+				}
+			}
+
+			/* Narrow or short windows: no forced fit. The section grows with the
+			   card and the page scrolls, which is the mobile behaviour. */
+			@media screen and (max-width: 736px), screen and (max-height: 559px) {
+				#publications.main.fullscreen,
+				#projects.main.fullscreen,
+				#publications.main.style2,
+				#projects.main.style2 {
+					height: auto;
+					max-height: none;
+					overflow: visible;
 				}
 				#publications > .content,
 				#projects > .content {
-					max-height: 100%;
+					max-height: none;
+					overflow: visible;
+				}
+				.card-carousel-slide > div {
 					min-height: 0;
-					overflow-y: auto;
-					-webkit-overflow-scrolling: touch;
+					height: auto;
+				}
+				.card-carousel-track {
+					overflow-y: visible;
 				}
 			}
 			@media screen and (max-width: 1280px) {
@@ -164,36 +280,27 @@
 					width: calc(100% - 2em);
 					max-width: 100%;
 				}
-			}
-			/* Very short windows: don't over-squeeze; let the section grow */
-			@media screen and (max-height: 700px) {
+				/* The theme pads style2 sections by 6em top and bottom; on a
+				   phone that is most of a screenful of nothing above a card
+				   that is already taller than the window. */
 				#publications.main.style2,
 				#projects.main.style2 {
-					height: auto;
-					max-height: none;
+					padding: 3.5em 15px 3em 15px;
 				}
 			}
-			/* Narrow / mobile: let the section grow with the card and scroll the page */
-			@media screen and (max-width: 1000px) {
-				#publications.main.fullscreen,
-				#projects.main.fullscreen,
-				#publications.main.style2,
-				#projects.main.style2 {
-					height: auto !important;
-					max-height: none !important;
-					overflow: visible !important;
-				}
-				#publications > .content,
-				#projects > .content {
-					max-height: none !important;
-					overflow: visible;
-				}
-				.card-carousel-slide > div {
-					min-height: 0;
-					height: auto;
-				}
-				.card-carousel-track {
-					overflow-y: visible;
+			.card-carousel-dots.is-hidden {
+				display: none;
+			}
+
+			/* The theme zeroes this because Contact used to be the last section;
+			   with CV after it, the panel sat 1em below centre. Phones keep the
+			   theme's own 6em rhythm. */
+			#contact.main.style2 {
+				padding-bottom: 2em;
+			}
+			@media screen and (max-width: 736px) {
+				#contact.main.style2 {
+					padding-bottom: 6em;
 				}
 			}
 
@@ -291,6 +398,7 @@
 				overflow-x: auto;
 				overflow-y: hidden;
 				scroll-snap-type: x mandatory;
+				scroll-padding: 0 0.35em;
 				scroll-behavior: smooth;
 				-webkit-overflow-scrolling: touch;
 				padding: 0.1em 0.35em 0.45em;
@@ -305,7 +413,7 @@
 			.card-carousel-track::-webkit-scrollbar-track { background: #eee; }
 			.card-carousel-slide {
 				flex: 0 0 min(92%, 28em);
-				scroll-snap-align: center;
+				scroll-snap-align: start;
 				box-sizing: border-box;
 				padding: 0.15em;
 			}
@@ -315,9 +423,18 @@
 				overflow: hidden;
 				border-top: 5px solid #6a9fb5;
 				height: 100%;
-				min-height: 26em;
+				min-height: 0;
 				display: flex;
 				flex-direction: column;
+			}
+			@media screen and (min-width: 737px) and (min-height: 560px) {
+				.card-carousel-slide > div {
+					min-height: 26em;
+				}
+				#publications.carousel-fit .card-carousel-slide > div,
+				#projects.carousel-fit .card-carousel-slide > div {
+					min-height: 0;
+				}
 			}
 			.card-carousel-slide img {
 				width: 100%;
@@ -335,9 +452,6 @@
 			}
 			.card-carousel-slide .card-body > a:last-child {
 				margin-top: auto;
-			}
-			#projects .card-carousel-track {
-				justify-content: flex-start;
 			}
 			.card-carousel-slide .card-body h3 {
 				margin: 0 0 0.2em;
@@ -694,7 +808,7 @@
 					<h2>Jing Lu's CV</h2>
 					<p>Last updated: <time id="cv-updated-time" datetime="2026-05-04T12:59:27-04:00">May 4, 2026</time></p>
 				</header>
-				<div id="cv-iframe-wrapper" class="box" style="padding: 0; height: 80vh;">
+				<div id="cv-iframe-wrapper" class="box" style="padding: 0;">
 					<iframe id="cv-iframe" data-src="documents/CV_JingLu_PhD.pdf#toolbar=0&navpanes=0" style="width: 100%; height: 100%; border: none;" title="Curriculum Vitae"></iframe>
 				</div>
 				<div id="cv-mobile-fallback" style="flex-direction: column; align-items: center; gap: 1em; padding: 1em 0;">
@@ -738,90 +852,380 @@
 				document.getElementById('mobile-nav').classList.remove('open');
 			}
 
+			/* ------------------------------------------------------------------
+			   Card carousels (Publications & Projects).
+
+			   A carousel scrolls one *page* at a time, where a page is however
+			   many cards currently fit side by side. When the window can host
+			   it, the section is sized to exactly one screen and the card text
+			   is scaled down until the tallest card fits, so a visitor swipes
+			   left and right and never up and down.
+			   ------------------------------------------------------------------ */
+
+			var CAROUSEL_FIT_QUERY = '(min-width: 737px) and (min-height: 560px)';
+			var CARD_IDEAL_EM = 30;      // preferred card width
+			var CARD_MIN_EM = 22;
+			var CARD_MAX_EM = 40;
+			var CARD_WIDE_EM = 64;       // only used when nothing else fits
+			var CARD_SCALE_MIN = 0.62;   // never shrink card text past this
+			var CARD_SCALE_OK = 0.64;    // readable enough to prefer more cards
+			var CARD_SCALE_GAIN = 0.05;  // text gain worth losing a card over
+			var CARD_UPSCALES = [1.1, 1.05];
+			var CARD_MAX_PER_VIEW = 3;
+			var HEAD_SCALES = [1, 0.88, 0.78];
+			var carousels = [];
+			var carouselFitTimer;
+
+			function px(value) {
+				var number = parseFloat(value);
+				return isNaN(number) ? 0 : number;
+			}
+
+			function createCarousel(carousel) {
+				var track = carousel.querySelector('.card-carousel-track');
+				var dotsContainer = carousel.querySelector('.card-carousel-dots');
+				if (!track || !dotsContainer) return null;
+
+				var slides = Array.prototype.slice.call(track.querySelectorAll('.card-carousel-slide'));
+				if (!slides.length) return null;
+
+				var perView = 1;
+				var dots = [];
+				var scrollTimer;
+
+				function pageCount() {
+					return Math.max(1, Math.ceil(slides.length / perView));
+				}
+
+				function isScrollable() {
+					return track.scrollWidth - track.clientWidth > 2;
+				}
+
+				// Where the track sits when `page` is showing. Clamped, because the
+				// last page runs out of scroll before its first card reaches the
+				// left edge whenever the cards do not divide evenly.
+				function pageOffset(page) {
+					var slide = slides[Math.min(slides.length - 1, page * perView)];
+					return Math.min(track.scrollWidth - track.clientWidth,
+						slide.offsetLeft - slides[0].offsetLeft);
+				}
+
+				function goToPage(page) {
+					var left = pageOffset(page);
+					if (track.scrollTo) track.scrollTo({ left: left, behavior: 'smooth' });
+					else track.scrollLeft = left;
+				}
+
+				// Compare against the page positions themselves rather than card
+				// indices, so a clamped last page still reports as that page.
+				function currentPage() {
+					var nearest = 0;
+					var shortest = Infinity;
+					for (var page = 0; page < pageCount(); page++) {
+						var distance = Math.abs(pageOffset(page) - track.scrollLeft);
+						if (distance < shortest) {
+							shortest = distance;
+							nearest = page;
+						}
+					}
+					return nearest;
+				}
+
+				function syncDots() {
+					var active = currentPage();
+					dots.forEach(function (dot, index) {
+						dot.classList.toggle('active', index === active);
+						dot.setAttribute('aria-current', index === active ? 'true' : 'false');
+					});
+				}
+
+				function addDot(page) {
+					var dot = document.createElement('button');
+					dot.type = 'button';
+					dot.className = 'card-carousel-dot';
+					dot.setAttribute('aria-label', 'Go to item ' + (page * perView + 1));
+					dot.addEventListener('click', function () { goToPage(page); });
+					dotsContainer.appendChild(dot);
+					return dot;
+				}
+
+				function buildDots() {
+					dotsContainer.innerHTML = '';
+					dots = [];
+					var pages = pageCount();
+					dotsContainer.classList.toggle('is-hidden', pages < 2);
+					if (pages < 2) return;
+					for (var page = 0; page < pages; page++) {
+						dots.push(addDot(page));
+					}
+					syncDots();
+				}
+
+				track.addEventListener('scroll', function () {
+					clearTimeout(scrollTimer);
+					scrollTimer = setTimeout(syncDots, 80);
+				}, { passive: true });
+
+				buildDots();
+
+				return {
+					slides: slides,
+					track: track,
+					refresh: function (nextPerView) {
+						nextPerView = Math.max(1, Math.min(slides.length, nextPerView || 1));
+						if (nextPerView !== perView) {
+							perView = nextPerView;
+							buildDots();
+						}
+						// Centre the row when there is nothing to scroll,
+						// otherwise a short row hugs the left edge.
+						track.classList.toggle('is-static', !isScrollable());
+						syncDots();
+					}
+				};
+			}
+
 			function initCardCarousels() {
 				document.querySelectorAll('.card-carousel').forEach(function (carousel) {
-					var track = carousel.querySelector('.card-carousel-track');
-					var dotsContainer = carousel.querySelector('.card-carousel-dots');
-					var slides = Array.prototype.slice.call(track.querySelectorAll('.card-carousel-slide'));
-					if (!slides.length) return;
-
-					slides.forEach(function (_, index) {
-						var dot = document.createElement('button');
-						dot.type = 'button';
-						dot.className = 'card-carousel-dot' + (index === 0 ? ' active' : '');
-						dot.setAttribute('aria-label', 'Go to item ' + (index + 1));
-						dot.addEventListener('click', function () {
-							slides[index].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-						});
-						dotsContainer.appendChild(dot);
-					});
-
-					var dots = Array.prototype.slice.call(dotsContainer.querySelectorAll('.card-carousel-dot'));
-					var scrollTimer;
-
-					function setActiveDot(index) {
-						dots.forEach(function (dot, i) {
-							dot.classList.toggle('active', i === index);
-						});
-					}
-
-					function nearestSlideIndex() {
-						var center = track.scrollLeft + track.clientWidth / 2;
-						var best = 0;
-						var bestDist = Infinity;
-						slides.forEach(function (slide, index) {
-							var slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
-							var dist = Math.abs(slideCenter - center);
-							if (dist < bestDist) {
-								bestDist = dist;
-								best = index;
-							}
-						});
-						return best;
-					}
-
-					track.addEventListener('scroll', function () {
-						clearTimeout(scrollTimer);
-						scrollTimer = setTimeout(function () {
-							setActiveDot(nearestSlideIndex());
-						}, 80);
-					}, { passive: true });
-
-					window.addEventListener('resize', function () {
-						setActiveDot(nearestSlideIndex());
-					});
+					var section = carousel.closest('.main');
+					var api = createCarousel(carousel);
+					if (section && api) carousels.push({ section: section, api: api });
 				});
 			}
 
-			function matchProjectCardHeight() {
-				var projCards = document.querySelectorAll('#projects .card-carousel-slide > div');
-				if (!projCards.length) return;
+			function resetCarouselFit(section) {
+				section.classList.remove('carousel-fit', 'is-tight');
+				['--carousel-panel-max', '--carousel-card-w', '--carousel-scale',
+					'--carousel-head-scale', '--carousel-image-height',
+					'--carousel-row-max'].forEach(function (name) {
+					section.style.removeProperty(name);
+				});
+			}
 
-				if (window.matchMedia('(max-width: 1000px)').matches) {
-					projCards.forEach(function (card) {
-						card.style.minHeight = '';
+			// Tallest slide at its natural height. `flex-start` keeps the slides
+			// from stretching to the row while we measure them, and measuring the
+			// slide rather than the card counts the slide's own padding.
+			function tallestSlideHeight(track, slides) {
+				var previous = track.style.alignItems;
+				track.style.alignItems = 'flex-start';
+				var tallest = 0;
+				slides.forEach(function (slide) {
+					tallest = Math.max(tallest, slide.getBoundingClientRect().height);
+				});
+				track.style.alignItems = previous;
+				return tallest;
+			}
+
+			function trackContentHeight(track) {
+				var style = getComputedStyle(track);
+				return track.clientHeight - px(style.paddingTop) - px(style.paddingBottom);
+			}
+
+			// Largest text scale whose tallest card still fits the row.
+			function fitCardScale(section, track, slides) {
+				var available = trackContentHeight(track) - 1;
+				if (available < 80) {
+					return { fits: false, scale: CARD_SCALE_MIN, overflow: Infinity, tallest: available };
+				}
+
+				var imageBase = Math.max(70, Math.min(160, available * 0.26));
+
+				function tallestAt(scale) {
+					section.style.setProperty('--carousel-scale', scale);
+					section.style.setProperty('--carousel-image-height',
+						Math.round(imageBase * scale) + 'px');
+					return tallestSlideHeight(track, slides);
+				}
+
+				var plain = tallestAt(1);
+				if (plain <= available) {
+					// Room to spare: a little larger reads better on a big screen.
+					for (var up = 0; up < CARD_UPSCALES.length; up++) {
+						var grown = tallestAt(CARD_UPSCALES[up]);
+						if (grown <= available) {
+							return { fits: true, scale: CARD_UPSCALES[up], overflow: 0, tallest: grown };
+						}
+					}
+					tallestAt(1);   // nothing bigger fit; put the plain scale back
+					return { fits: true, scale: 1, overflow: 0, tallest: plain };
+				}
+
+				var low = CARD_SCALE_MIN;
+				var high = 1;
+				var best = CARD_SCALE_MIN;
+				var fits = false;
+				for (var step = 0; step < 7; step++) {
+					var middle = (low + high) / 2;
+					if (tallestAt(middle) <= available) {
+						best = middle;
+						fits = true;
+						low = middle;
+					} else {
+						high = middle;
+					}
+				}
+				var tallest = tallestAt(best);
+				return {
+					fits: fits,
+					scale: best,
+					overflow: Math.max(0, tallest - available),
+					tallest: tallest
+				};
+			}
+
+			// Panel wide enough for exactly `perView` cards, so the row ends up
+			// centred in the window with no dead strip on one side.
+			function applyCarouselWidths(section, geometry, perView, maxEm) {
+				var cardWidth = Math.floor(Math.min(maxEm * geometry.em,
+					Math.max(CARD_MIN_EM * geometry.em,
+						(geometry.widest - geometry.gap * (perView - 1)) / perView)));
+				section.style.setProperty('--carousel-card-w', cardWidth + 'px');
+				section.style.setProperty('--carousel-panel-max',
+					Math.ceil(cardWidth * perView + geometry.gap * (perView - 1) +
+						geometry.chrome) + 'px');
+			}
+
+			function carouselGeometry(section, api) {
+				var em = px(getComputedStyle(section).fontSize) || 16;
+				var panel = section.querySelector('.content');
+				var panelStyle = getComputedStyle(panel);
+				var trackStyle = getComputedStyle(api.track);
+				var chrome = px(panelStyle.paddingLeft) + px(panelStyle.paddingRight) +
+					px(trackStyle.paddingLeft) + px(trackStyle.paddingRight);
+				// Uncap the panel first, so this measures how wide it is allowed to
+				// get rather than how wide the last attempt made it. Removing the
+				// property would fall back to the stylesheet's own 52em cap.
+				section.style.setProperty('--carousel-panel-max', 'none');
+				return {
+					em: em,
+					gap: px(trackStyle.columnGap) || em,
+					chrome: chrome,
+					padY: px(trackStyle.paddingTop) + px(trackStyle.paddingBottom),
+					widest: panel.getBoundingClientRect().width - chrome
+				};
+			}
+
+			function tryCarouselLayout(section, api, geometry, perView, headScale, maxEm) {
+				maxEm = maxEm || CARD_MAX_EM;
+				section.style.removeProperty('--carousel-row-max');
+				section.style.setProperty('--carousel-head-scale', headScale);
+				applyCarouselWidths(section, geometry, perView, maxEm);
+				api.refresh(perView);
+				var result = fitCardScale(section, api.track, api.slides);
+				result.perView = perView;
+				result.headScale = headScale;
+				result.maxEm = maxEm;
+				return result;
+			}
+
+			// A layout that fits always beats one that does not; between two that
+			// fit, bigger text wins. The margin only matters below CARD_SCALE_OK,
+			// where dropping a card for a sliver of extra type is not worth it.
+			function betterLayout(attempt, best) {
+				if (!best) return true;
+				if (attempt.fits !== best.fits) return attempt.fits;
+				if (attempt.fits) return attempt.scale > best.scale + CARD_SCALE_GAIN;
+				return attempt.overflow < best.overflow - 0.5;
+			}
+
+			function carouselMaxPerView(entry) {
+				return Math.max(1, Math.min(entry.api.slides.length, CARD_MAX_PER_VIEW,
+					Math.round(entry.geometry.widest / (CARD_IDEAL_EM * entry.geometry.em))));
+			}
+
+			// One candidate layout applied to every carousel at once, reported as
+			// the worst case across them. They share a row width so that the two
+			// panels are the same size on screen, which means a row only counts as
+			// fitting when it fits in both.
+			function tryLayoutAcross(entries, perView, headScale, maxEm) {
+				var fits = true;
+				var scale = Infinity;
+				var overflow = 0;
+				entries.forEach(function (entry) {
+					entry.result = tryCarouselLayout(entry.section, entry.api, entry.geometry,
+						perView, headScale, maxEm);
+					if (!entry.result.fits) fits = false;
+					scale = Math.min(scale, entry.result.scale);
+					overflow = Math.max(overflow, entry.result.overflow);
+				});
+				return {
+					fits: fits,
+					scale: scale,
+					overflow: overflow,
+					perView: perView,
+					headScale: headScale,
+					maxEm: maxEm
+				};
+			}
+
+			// Fewer cards across means wider cards, which means fewer lines of text
+			// and a shorter card - so trying narrower rows buys height back before
+			// we start shrinking type. Only once no row fits at all does the intro
+			// paragraph shrink too.
+			function chooseSharedLayout(entries, maxPerView) {
+				var best = null;
+				for (var head = 0; head < HEAD_SCALES.length; head++) {
+					for (var perView = maxPerView; perView >= 1; perView--) {
+						var attempt = tryLayoutAcross(entries, perView, HEAD_SCALES[head]);
+						if (betterLayout(attempt, best)) best = attempt;
+						// Show as many cards as possible, as long as the type stays
+						// readable; only give a card back when it does not.
+						if (attempt.fits && attempt.scale >= CARD_SCALE_OK) return attempt;
+					}
+					if (best.fits) return best;
+				}
+
+				// Still nothing. One card as wide as the panel allows is the most
+				// text-efficient shape left; try it before resorting to a card body
+				// that scrolls.
+				var widest = tryLayoutAcross(entries, 1,
+					HEAD_SCALES[HEAD_SCALES.length - 1], CARD_WIDE_EM);
+				return betterLayout(widest, best) ? widest : best;
+			}
+
+			function fitCarouselSections() {
+				if (!carousels.length) return;
+
+				if (!window.matchMedia(CAROUSEL_FIT_QUERY).matches) {
+					carousels.forEach(function (entry) {
+						resetCarouselFit(entry.section);
+						entry.api.refresh(1);
 					});
 					return;
 				}
 
-				var pubCards = document.querySelectorAll('#publications .card-carousel-slide > div');
-				if (!pubCards.length) return;
+				var maxPerView = Infinity;
+				carousels.forEach(function (entry) {
+					entry.section.classList.add('carousel-fit');
+					entry.geometry = carouselGeometry(entry.section, entry.api);
+					maxPerView = Math.min(maxPerView, carouselMaxPerView(entry));
+				});
 
-				var maxH = 0;
-				pubCards.forEach(function (card) {
-					card.style.minHeight = '';
-					maxH = Math.max(maxH, card.getBoundingClientRect().height);
+				var chosen = chooseSharedLayout(carousels, maxPerView);
+				tryLayoutAcross(carousels, chosen.perView, chosen.headScale, chosen.maxEm);
+
+				carousels.forEach(function (entry) {
+					entry.section.style.setProperty('--carousel-row-max',
+						Math.ceil(entry.result.tallest + entry.geometry.padY) + 'px');
+					entry.section.classList.toggle('is-tight', !entry.result.fits);
+					entry.api.refresh(chosen.perView);
 				});
-				projCards.forEach(function (card) {
-					card.style.minHeight = Math.round(maxH) + 'px';
-				});
+			}
+
+			function scheduleCarouselFit() {
+				clearTimeout(carouselFitTimer);
+				carouselFitTimer = setTimeout(fitCarouselSections, 80);
 			}
 
 			document.addEventListener('DOMContentLoaded', function () {
 				initCardCarousels();
-				matchProjectCardHeight();
+				fitCarouselSections();
 			});
-			window.addEventListener('load', matchProjectCardHeight);
+			window.addEventListener('load', fitCarouselSections);
+			// Card heights move once the webfonts land.
+			if (document.fonts && document.fonts.ready) {
+				document.fonts.ready.then(fitCarouselSections);
+			}
 
 			// Defer the PDF until after first paint. Embedding it in the
 			// initial HTML can prevent window.load from firing in WebKit
@@ -834,7 +1238,7 @@
 			}
 			window.addEventListener('load', loadCvIframe);
 			setTimeout(loadCvIframe, 2600);
-			window.addEventListener('resize', matchProjectCardHeight);
+			window.addEventListener('resize', scheduleCarouselFit);
 
 			function formatCvUpdatedDate(iso) {
 				var date = new Date(iso);

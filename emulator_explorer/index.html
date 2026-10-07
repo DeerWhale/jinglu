@@ -7,6 +7,7 @@
 	<meta name="description" content="Interactive in-browser explorer for a neural-network emulator of TARDIS synthetic spectra of Type Ic supernovae SN2014L." />
 	<link rel="icon" href="../images/DeerWhale.png" type="image/png" />
 	<link rel="stylesheet" href="style.css" />
+	<link rel="stylesheet" href="../assets/css/spectra-uploads.css" />
 	<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
 	<!-- 1.18.x still ships a single-thread WASM build; 1.19+ is threaded-only and hangs
 	     on GitHub Pages (no COOP/COEP → no SharedArrayBuffer). -->
@@ -81,6 +82,15 @@
 				<button id="add-panel" type="button">+ Add comparison</button>
 				<span class="hint">up to 3 panels</span>
 			</div>
+			<div class="spectra-upload">
+				<label for="spectra-files"><strong>Compare your spectra</strong> · maximum 3</label>
+				<p id="spectra-format">Plain text (.txt, .dat, .csv), two columns: rest wavelength in Ångströms (Å), then <strong>linear (not log) scale flux</strong> in arbitrary units. Separate with spaces or commas. Leading text and column headers are skipped automatically.</p>
+				<p id="spectra-privacy">Browser only. Never uploaded or saved; cleared on reload.</p>
+				<p>Mean-matched to each panel’s baseline over the overlap, then vertically offset for comparison. Nonpositive flux is hidden on log axes.</p>
+				<input id="spectra-files" type="file" accept=".txt,.dat,.csv,text/plain,text/csv" multiple aria-describedby="spectra-format spectra-privacy spectra-status" />
+				<ul id="spectra-list" aria-label="Loaded spectra"></ul>
+				<p id="spectra-status" role="status"></p>
+			</div>
 			<div id="panel-container"></div>
 		</section>
 
@@ -93,6 +103,7 @@
 
 	</main>
 
+	<script src="../assets/js/spectra-uploads.js"></script>
 	<script src="app.js"></script>
 </body>
 </html>

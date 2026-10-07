@@ -703,6 +703,7 @@ function updatePanel(panel) {
 	});
 
 	const layout = panelLayout(panel);
+	SpectraUploads.addTraces(traces, layout, { x: STATE.waveUm, y: positiveFlux(spectrumAt(STATE.baseline[0], STATE.baseline[1])) });
 	const config = {
 		responsive: true,
 		displaylogo: false,
@@ -794,3 +795,5 @@ async function main() {
 }
 
 main();
+
+SpectraUploads.init(() => STATE.waveUm, scheduleUpdate);

@@ -559,6 +559,7 @@ async function updatePanel(panel) {
 	});
 
 	const layout = panelLayout(panel);
+	SpectraUploads.addTraces(traces, layout, { x: STATE.meta.wavelength, y: spectrum(0) });
 	const config = {
 		responsive: true,
 		displaylogo: false,
@@ -647,3 +648,5 @@ async function main() {
 }
 
 main();
+
+SpectraUploads.init(() => STATE.meta.wavelength, scheduleUpdate);
